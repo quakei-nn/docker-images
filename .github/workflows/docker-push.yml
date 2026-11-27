@@ -25,7 +25,7 @@ jobs:
           SOURCE_IMAGE="selectdb/alpine:latest"
           
           # 定义目标镜像地址：registry/namespace/image_name:tag
-          TARGET_IMAGE="${{ secrets.DOCKER_REGISTRY }}/${{ secrets.DOCKER_NAMESPACE }}/alpine:latest"
+          TARGET_IMAGE="${{ secrets.DOCKER_REGISTRY }}/${{ secrets.IMAGE_NAMESPACE }}/alpine:latest"
 
           echo "🚀 Starting sync from $SOURCE_IMAGE to $TARGET_IMAGE"
           
