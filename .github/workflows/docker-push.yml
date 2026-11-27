@@ -22,10 +22,10 @@ jobs:
       - name: Pull, Tag and Push Image
         run: |
           # 【重要】请修改下面这一行的源镜像地址
-          SOURCE_IMAGE="selectdb/alpine:latest"
+          SOURCE_IMAGE="bitnami/openresty:latest"
           
           # 定义目标镜像地址：registry/namespace/image_name:tag
-          TARGET_IMAGE="${{ secrets.DOCKER_REGISTRY }}/${{ secrets.IMAGE_NAMESPACE }}/alpine:latest"
+          TARGET_IMAGE="${{ secrets.DOCKER_REGISTRY }}/${{ secrets.IMAGE_NAMESPACE }}/bitnami/openresty:latest"
 
           echo "🚀 Starting sync from $SOURCE_IMAGE to $TARGET_IMAGE"
           
