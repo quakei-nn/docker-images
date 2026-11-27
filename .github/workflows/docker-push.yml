@@ -22,7 +22,7 @@ jobs:
       - name: Pull, Tag and Push Image
         run: |
           # 【重要】请修改下面这一行的源镜像地址
-          SOURCE_IMAGE="registry-1.docker.io/bitnami/openresty:1.31.9-1"
+          SOURCE_IMAGE="bitnami/openresty:latest"
           
           # 定义目标镜像地址：registry/namespace/image_name:tag
           TARGET_IMAGE="${{ secrets.TCR_REGISTRY }}/${{ secrets.TCR_NAMESPACE }}/openresty:1.31.9-1"
