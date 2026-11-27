@@ -14,9 +14,9 @@ jobs:
       - name: Login to Tencent Cloud Registry
         uses: docker/login-action@v3
         with:
-          registry: ${{ secrets.TCR_REGISTRY }}
-          username: ${{ secrets.TCR_USERNAME }}
-          password: ${{ secrets.TCR_PASSWORD }}
+          registry: ${{ secrets.DOCKER_REGISTRY  }}
+          username: ${{ secrets.DOCKER_USERNAME  }}
+          password: ${{ secrets.DOCKER_PASSWORD  }}
 
       # 2. 拉取、打标并推送镜像
       - name: Pull, Tag and Push Image
