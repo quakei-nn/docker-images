@@ -1,0 +1,38 @@
+
+name: Check Docker Image Tags
+
+on:
+  workflow_dispatch: # 允许手动触发测试
+
+jobs:
+  list-tags:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Query Docker Hub for bitnami/openresty tags
+        run: |
+          echo "🔍 Fetching latest tags for bitnami/openresty..."
+          
+          # 调用 Docker Hub API 获取标签列表
+          # page_size=10 表示只获取最新10个，避免日志过长
+          RESPONSE=$(curl -s "https://hub.docker.com/v2/repositories/bitnami/openresty/tags?page_size=10&ordering=last_updated")
+          
+          # 使用 jq 解析 JSON 并提取 name 字段
+          # 如果未安装 jq，可以使用 python3 或 grep/sed 替代，但 Ubuntu Runner 默认有 jq 或 python3
+          if command -v jq &> /dev/null; then
+            echo "✅ Available Tags (Latest 10):"
+            echo "$RESPONSE" | jq -r '.results[].name' | while read tag; do
+              echo "  - bitnami/openresty:$tag"
+            done
+          else
+            # 备用方案：使用 python3 解析
+            echo "✅ Available Tags (Latest 10) via Python:"
+            echo "$RESPONSE" | python3 -c "
+import sys, json
+data = json.load(sys.stdin)
+for result in data['results']:
+    print(f\"  - bitnami/openresty:{result['name']}\")
+"
+          fi
+          
+          echo ""
+          echo "💡 Tip: Copy one of the tags above and update your SOURCE_IMAGE in docker-push.yml"
