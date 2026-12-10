@@ -22,10 +22,10 @@ jobs:
       - name: Pull, Tag and Push Image
         run: |
           # 【重要】请修改下面这一行的源镜像地址
-          SOURCE_IMAGE="docker.io/openresty/openresty:1.31.9.1"
+          SOURCE_IMAGE="docker.io/openresty/openresty:1.31-bookworm-fat"
           
           # 定义目标镜像地址：registry/namespace/image_name:tag
-          TARGET_IMAGE="${{ secrets.DOCKER_REGISTRY }}/${{ secrets.IMAGE_NAMESPACE }}/openresty/openresty:1.31.9.1"
+          TARGET_IMAGE="${{ secrets.DOCKER_REGISTRY }}/${{ secrets.IMAGE_NAMESPACE }}/openresty/openresty:1.31-bookworm-fat"
 
           echo "🚀 Starting sync from $SOURCE_IMAGE to $TARGET_IMAGE"
           
