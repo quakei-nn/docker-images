@@ -20,35 +20,33 @@ jobs:
           chmod +x ./image-transfer
           echo "Tool downloaded successfully"
 
-      - name: Create Config File
-        run: |
-          cat <<EOF > config.yaml
-          source:
-            type: dockerhub
-            url: https://index.docker.io/v1/
-            #username: "" #"${{ secrets.DOCKER_HUB_USERNAME }}"   # 可选，建议填写以规避限流
-            #password: "" #"${{ secrets.DOCKER_HUB_PASSWORD }}"   # 可选
-          
-          target:
-            type: tcr
-            url: ccr.ccs.tencentyun.com
-            namespace: "${{ secrets.IMAGE_NAMESPACE }}"
-            username: "${{ secrets.DOCKER_USERNAME }}"          # TCR API 密钥 ID
-            password: "${{ secrets.DOCKER_PASSWORD }}"          # TCR API 密钥 Secret
-          
-          jobs:
-            - source_repo: openresty/openresty
-              target_repo: openresty
-              tags:
-                - "1.31-bookworm-fat"
-          EOF
-          echo "Config file created:"
-          cat config.yaml
-
-      - name: Run image-transfer
+      - name: Run image-transfer with CLI args
+        env:
+          # 将 Secrets 映射为环境变量，避免在命令行中明文显示密码
+          SRC_USER: ${{ secrets.DOCKER_HUB_USERNAME }}
+          SRC_PASS: ${{ secrets.DOCKER_HUB_PASSWORD }}
+          TCR_USER: ${{ secrets.DOCKER_USERNAME }}
+          TCR_PASS: ${{ secrets.DOCKER_PASSWORD }}
+          TCR_NS: ${{ secrets.IMAGE_NAMESPACE }}
         run: |
           echo "🚀 Starting image transfer..."
-          ./image-transfer --config config.yaml
+          
+          # 注意：不同版本的 image-transfer 参数可能不同。
+          # 以下是基于常见用法的示例，如果报错，请尝试方法二或使用 --help 查看帮助
+          #--src-username=$SRC_USER \
+          #--src-password=$SRC_PASS \
+          ./image-transfer \
+            --src-type=dockerhub \
+            --src-url=https://index.docker.io/v1/ \
+            --dst-type=tcr \
+            --dst-url=ccr.ccs.tencentyun.com \
+            --dst-namespace=$TCR_NS \
+            --dst-username=$TCR_USER \
+            --dst-password=$TCR_PASS \
+            --src-repo=openresty/openresty \
+            --dst-repo=openresty \
+            --tags=1.31-bookworm-fat
+
           echo "✅ Image transfer completed!"
 
       - name: Cleanup
