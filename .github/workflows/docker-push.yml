@@ -25,7 +25,7 @@ jobs:
           SOURCE_IMAGE="docker.io/openresty/openresty:1.31-bookworm-fat"
           
           # 定义目标镜像地址：registry/namespace/image_name:tag
-          TARGET_IMAGE="${{ secrets.DOCKER_REGISTRY }}/${{ secrets.IMAGE_NAMESPACE }}/openresty/openresty:1.31-bookworm-fat"
+          TARGET_IMAGE="${{ secrets.DOCKER_REGISTRY }}/${{ secrets.IMAGE_NAMESPACE }}/openresty:1.31-bookworm-fat"
 
           echo "🚀 Starting sync from $SOURCE_IMAGE to $TARGET_IMAGE"
           
