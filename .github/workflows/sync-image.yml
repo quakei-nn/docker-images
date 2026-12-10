@@ -15,7 +15,7 @@ jobs:
       - name: Download image-transfer tool
         run: |
           # 下载最新版本的 image-transfer (以 v0.2.0 为例，建议检查 GitHub Release 获取最新版)
-          wget https://github.com/tkestack/image-transfer/releases/download/v0.2.0/image-transfer-linux-amd64.tar.gz
+          wget https://github.com/tkestack/image-transfer/releases/download/v1.2.4/image-transfer-linux-amd64.tar.gz
           tar -xzvf image-transfer-linux-amd64.tar.gz
           chmod +x ./image-transfer
           echo "Tool downloaded successfully"
